@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Book</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .current-image {
+            margin-top: 10px;
+            text-align: center;
+        }
+        .current-image img {
+            max-width: 200px;
+            border-radius: 8px;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #ffc107;
+            color: #333;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background: #e0a800;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-btn">← Back to Home</a>
+        <h1>✏️ Edit Book</h1>
+        
+        <form action="/edit/<%= book._id %>" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="title">Book Title *</label>
+                <input type="text" id="title" name="title" value="<%= book.title %>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="author">Author Name *</label>
+                <input type="text" id="author" name="author" value="<%= book.author %>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category *</label>
+                <select id="category" name="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Fiction" <%= book.category === 'Fiction' ? 'selected' : '' %>>Fiction</option>
+                    <option value="Non-Fiction" <%= book.category === 'Non-Fiction' ? 'selected' : '' %>>Non-Fiction</option>
+                    <option value="Finance" <%= book.category === 'Finance' ? 'selected' : '' %>>Finance</option>
+                    <option value="Self-Help" <%= book.category === 'Self-Help' ? 'selected' : '' %>>Self-Help</option>
+                    <option value="Technology" <%= book.category === 'Technology' ? 'selected' : '' %>>Technology</option>
+                    <option value="Science" <%= book.category === 'Science' ? 'selected' : '' %>>Science</option>
+                    <option value="Biography" <%= book.category === 'Biography' ? 'selected' : '' %>>Biography</option>
+                    <option value="History" <%= book.category === 'History' ? 'selected' : '' %>>History</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price (₹) *</label>
+                <input type="number" id="price" name="price" value="<%= book.price %>" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Quantity *</label>
+                <input type="number" id="quantity" name="quantity" value="<%= book.quantity %>" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description *</label>
+                <textarea id="description" name="description" required><%= book.description %></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Current Image:</label>
+                <div class="current-image">
+                    <img src="<%= book.image %>" alt="<%= book.title %>">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Replace Image (Optional)</label>
+                <input type="file" id="image" name="image" accept="image/*">
+                <small>Leave empty to keep current image</small>
+            </div>
+
+            <button type="submit" class="btn">💾 Update Book</button>
+        </form>
+    </div>
+</body>
+</html>

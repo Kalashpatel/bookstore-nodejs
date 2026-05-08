@@ -1,0 +1,21 @@
+{
+  "name": "bookstore-project",
+  "version": "1.0.0",
+  "description": "Book Store Management System with Node.js, Express, MongoDB, EJS and Multer",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["bookstore", "nodejs", "express", "mongodb", "ejs", "multer"],
+  "author": "Kalash Patel",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.6.1",
+    "multer": "^2.1.1",
+    "nodemon": "^3.1.14"
+  }
+}

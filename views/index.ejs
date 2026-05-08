@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Store Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .summary {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .add-btn {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .add-btn:hover {
+            background: #218838;
+        }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .book-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+        .book-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        .book-details {
+            padding: 15px;
+        }
+        .book-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .book-info {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0;
+        }
+        .book-price {
+            font-size: 20px;
+            color: #667eea;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+        }
+        .btn-edit {
+            background: #ffc107;
+        }
+        .btn-delete {
+            background: #dc3545;
+        }
+        .btn-delete:hover {
+            background: #c82333;
+        }
+        .empty {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Book Store Management System</h1>
+        
+        <div class="summary">
+            <h2>📊 Total Books Available: <%= totalBooks %></h2>
+        </div>
+
+        <a href="/add" class="add-btn">➕ Add New Book</a>
+
+        <% if (books.length === 0) { %>
+            <div class="empty">
+                <h2>No books available. Add your first book!</h2>
+            </div>
+        <% } else { %>
+            <div class="books-grid">
+                <% books.forEach(book => { %>
+                    <div class="book-card">
+                        <img src="<%= book.image %>" alt="<%= book.title %>" class="book-image">
+                        <div class="book-details">
+                            <div class="book-title"><%= book.title %></div>
+                            <div class="book-info"><strong>Author:</strong> <%= book.author %></div>
+                            <div class="book-info"><strong>Category:</strong> <%= book.category %></div>
+                            <div class="book-price">₹<%= book.price %></div>
+                            <div class="book-info"><strong>Quantity:</strong> <%= book.quantity %></div>
+                            <div class="book-info"><%= book.description.substring(0, 60) %>...</div>
+                            
+                            <div class="actions">
+                                <a href="/edit/<%= book._id %>" class="btn btn-edit">✏️ Edit</a>
+                                <form action="/delete/<%= book._id %>" method="POST" style="flex: 1;" onsubmit="return confirm('Delete this book?')">
+                                    <button type="submit" class="btn btn-delete" style="width: 100%">🗑️ Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
